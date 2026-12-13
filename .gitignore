@@ -1,5 +1,0 @@
-.env
-prices.json
-state.json
-__pycache__/
-*.pyc
