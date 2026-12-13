@@ -50,18 +50,18 @@ COLOR_WARN = 0xF1C40F
 COLOR_DANGER = 0xED4245
 COLOR_PRICE = 0xF1C40F
 
-F_CUSTOMER = "👤 Khách"
-F_PRICE = "💰 Giá"
-F_STATUS = "📌 Trạng thái"
-F_SERVICE = "🛒 Dịch vụ"
-F_ACCOUNT = "🔑 Tài khoản"
-F_PASSWORD = "🔒 Mật khẩu"
-F_NOTE = "📝 Ghi chú (Yêu cầu thêm cho shop)"
+F_CUSTOMER = "<:member:1547566263381794846> Khách"
+F_PRICE = "<a:coin:1548707654459727964> Giá"
+F_STATUS = " Trạng thái"
+F_SERVICE = "<a:click:1571456863336276010> Dịch vụ"
+F_ACCOUNT = " Tài khoản"
+F_PASSWORD = " Mật khẩu"
+F_NOTE = " Ghi chú (Yêu cầu thêm cho shop)"
 
 CATEGORY_EMOJI = {
-    "Raid": "🌀", "Sword & Gun": "🗡️", "Mele": "🥊", "Race": "🧬",
-    "Cày Beli & Fragment": "💰", "Cày Level & Quest Sea1": "📈",
-    "Cày Mastery": "🎯", "Sea Event": "🌊", "Item": "🎒",
+    "Raid": "<a:lightning:1548700219443646656>", "Sword & Gun": "<a:crab:1548515170203209728>", "Mele": "<a:rooster:1548514657889820762>", "Race": "<a:deer:1548514158994259978>",
+    "Cày Beli & Fragment": "<a:coin:1548707654459727964>", "Cày Level & Quest Sea1": "<a:amor:1571401480722845848>",
+    "Cày Mastery": "<a:click:1571456863336276010>", "Sea Event": "<a:pirate:1553606595299119165>", "Item": "<a:liemmlem:1547243663078195210>",
 }
 
 
@@ -75,8 +75,8 @@ def make_embed(title=None, desc=None, color=COLOR_BRAND, guild=None, footer=None
 
 def notice(text, kind="info", guild=None, title=None):
     color, icon = {
-        "ok": (COLOR_OK, "✅"), "error": (COLOR_DANGER, "❌"),
-        "warn": (COLOR_WARN, "⚠️"), "info": (COLOR_BRAND, "ℹ️"),
+        "ok": (COLOR_OK, "<a:verify:1548178353859596320>"), "error": (COLOR_DANGER, "❌"),
+        "warn": (COLOR_WARN, "<a:failed:1548973085741547580>"), "info": (COLOR_BRAND, "ℹ️"),
     }[kind]
     return make_embed(title=title or f"{icon} {BRAND}", desc=text, color=color, guild=guild, stamp=False)
 
@@ -234,7 +234,7 @@ def set_field(embed: discord.Embed, name: str, value: str):
 
 # ====================== CHỌN DỊCH VỤ (dùng cho Đăng ký & Sửa giá) ======================
 def step_embed(mode, step, text, guild):
-    title = "📝 Đăng ký dịch vụ" if mode == "register" else "✏️ Sửa giá dịch vụ"
+    title = " Đăng ký dịch vụ" if mode == "register" else " Sửa giá dịch vụ"
     total = 3 if mode == "register" else 3
     return make_embed(f"{title} • Bước {step}/{total}", text, COLOR_BRAND, guild, stamp=False)
 
@@ -246,7 +246,7 @@ class CategorySelect(discord.ui.Select):
             options=[
                 discord.SelectOption(
                     label=c["title"], value=str(i),
-                    emoji=CATEGORY_EMOJI.get(c["title"], "📦"),
+                    emoji=CATEGORY_EMOJI.get(c["title"], "<a:shopping:1553606684037881866>"),
                     description=f"{len(flat_items(c))} dịch vụ",
                 )
                 for i, c in enumerate(PRICES)
@@ -259,7 +259,7 @@ class CategorySelect(discord.ui.Select):
         view = discord.ui.View(timeout=300)
         view.add_item(ItemSelect(self.mode, ci))
         cat = PRICES[ci]
-        text = f"Nhóm: **{CATEGORY_EMOJI.get(cat['title'], '📦')} {cat['title']}**\nHãy chọn dịch vụ cụ thể ở menu bên dưới."
+        text = f"Nhóm: **{CATEGORY_EMOJI.get(cat['title'], '<a:shopping:1553606684037881866>')} {cat['title']}**\nHãy chọn dịch vụ cụ thể ở menu bên dưới."
         await interaction.response.edit_message(embed=step_embed(self.mode, 2, text, interaction.guild), view=view)
 
 
@@ -371,7 +371,7 @@ class TicketModal(discord.ui.Modal, title=BRAND):
         )
         await interaction.followup.send(
             embed=notice(f"Ticket của bạn đã được tạo: {channel.mention}\nVui lòng chờ nhân viên phản hồi.", "ok", guild,
-                         title="✅ Tạo ticket thành công"),
+                         title="<a:verify:1548178353859596320> Tạo ticket thành công"),
             ephemeral=True,
         )
 
@@ -403,7 +403,7 @@ class EditPriceModal(discord.ui.Modal, title="Sửa giá"):
         save_prices()
         await interaction.response.send_message(
             embed=notice(f"**{self.name}**\n`{old}` → `{self.item['price']}`", "ok", interaction.guild,
-                         title="✅ Đã cập nhật giá"),
+                         title="<a:verify:1548178353859596320> Đã cập nhật giá"),
             ephemeral=True,
         )
 
@@ -414,7 +414,7 @@ class PriceView(discord.ui.View):
         if not staff:
             self.remove_item(self.edit)  # chỉ staff mới thấy nút Sửa giá
 
-    @discord.ui.button(label="Sửa giá", emoji="✏️", style=discord.ButtonStyle.primary)
+    @discord.ui.button(label="Sửa giá", emoji="<a:amor:1571401480722845848>", style=discord.ButtonStyle.primary)
     async def edit(self, interaction: discord.Interaction, button: discord.ui.Button):
         if not is_staff(interaction.user):
             return await interaction.response.send_message(
@@ -425,7 +425,7 @@ class PriceView(discord.ui.View):
             view=select_view("edit"), ephemeral=True,
         )
 
-    @discord.ui.button(label="Thoát", emoji="❌", style=discord.ButtonStyle.danger)
+    @discord.ui.button(label="Thoát", emoji="<a:failed:1548973085741547580>", style=discord.ButtonStyle.danger)
     async def exit(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
         await interaction.delete_original_response()
@@ -466,7 +466,7 @@ class ConfirmClose(discord.ui.View):
         super().__init__(timeout=60)
         self.channel = channel
 
-    @discord.ui.button(label="Xác nhận đóng", emoji="🔒", style=discord.ButtonStyle.danger)
+    @discord.ui.button(label="Xác nhận đóng", emoji="<a:failed:1548973085741547580>", style=discord.ButtonStyle.danger)
     async def confirm(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.edit_message(
             embed=notice("Đang lưu transcript và đóng ticket...", "info", interaction.guild), view=None
@@ -485,7 +485,7 @@ class TicketView(discord.ui.View):
             self.claim.disabled = True
             self.claim.label = "Đã nhận"
 
-    @discord.ui.button(label="Nhận ticket", emoji="🙋", style=discord.ButtonStyle.success, custom_id="ticket:claim")
+    @discord.ui.button(label="Nhận ticket", emoji="<:emoji_33:1521139800902471782>", style=discord.ButtonStyle.success, custom_id="ticket:claim")
     async def claim(self, interaction: discord.Interaction, button: discord.ui.Button):
         if not is_staff(interaction.user):
             return await interaction.response.send_message(
@@ -501,11 +501,11 @@ class TicketView(discord.ui.View):
         embed.color = COLOR_WARN
         await interaction.response.edit_message(embed=embed, view=TicketView(claimed=True))
         await interaction.channel.send(
-            embed=make_embed(None, f"🙋 {interaction.user.mention} đã tiếp nhận ticket này và sẽ hỗ trợ bạn.",
+            embed=make_embed(None, f"<:emoji_33:1521139800902471782> {interaction.user.mention} đã tiếp nhận ticket này và sẽ hỗ trợ bạn.",
                              COLOR_WARN, interaction.guild, stamp=False)
         )
 
-    @discord.ui.button(label="Đóng ticket", emoji="🔒", style=discord.ButtonStyle.danger, custom_id="ticket:close")
+    @discord.ui.button(label="Đóng ticket", emoji="<a:failed:1548973085741547580>", style=discord.ButtonStyle.danger, custom_id="ticket:close")
     async def close(self, interaction: discord.Interaction, button: discord.ui.Button):
         channel = interaction.channel
         if not is_staff(interaction.user) and interaction.user.id != owner_id_of(channel):
@@ -514,7 +514,7 @@ class TicketView(discord.ui.View):
             )
         await interaction.response.send_message(
             embed=notice("Bạn có chắc muốn đóng ticket này?\nToàn bộ nội dung sẽ được lưu lại và kênh sẽ bị xoá.", "warn",
-                         interaction.guild, title="⚠️ Xác nhận đóng ticket"),
+                         interaction.guild, title="<a:verify:1548178353859596320> Xác nhận đóng ticket"),
             view=ConfirmClose(channel), ephemeral=True,
         )
 
@@ -572,7 +572,7 @@ async def close_ticket(interaction: discord.Interaction, channel: discord.TextCh
     # Báo cho khách (nếu khách mở DM)
     owner = guild.get_member(owner_id) if owner_id else None
     if owner:
-        dm = make_embed("🔒 Ticket của bạn đã được đóng",
+        dm = make_embed(" Ticket của bạn đã được đóng",
                         f"Ticket **{number}** • {service}\nCảm ơn bạn đã sử dụng dịch vụ của **{BRAND}**! 💜",
                         COLOR_BRAND, guild)
         try:
@@ -580,7 +580,7 @@ async def close_ticket(interaction: discord.Interaction, channel: discord.TextCh
         except discord.HTTPException:
             pass
 
-    await channel.send(embed=make_embed("🔒 Ticket đã đóng", f"Ticket được đóng bởi {closer.mention}.\nKênh sẽ bị xoá sau **5 giây**.",
+    await channel.send(embed=make_embed(" Ticket đã đóng", f"Ticket được đóng bởi {closer.mention}.\nKênh sẽ bị xoá sau **5 giây**.",
                                         COLOR_DANGER, guild))
     await asyncio.sleep(5)
     await channel.delete()
